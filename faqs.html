@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Irish+Grover&family=Maiden+Orange&family=Nosifer&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&family=Righteous&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>FAQs page</title>
+</head>
+<body>
+    <style>
+        body {
+            background-image: url('background-home.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            height: 55px;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 1);
+            z-index: 10000;
+            place-items: center;
+            box-shadow: 0px -1px 4px rgba(0, 0, 0, 0.7); 
+        }
+  
+        .akun .icon {
+            width: 25px; 
+            height: 30px;
+            object-fit: contain; 
+        }
+
+        .akun {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 55px; 
+        }
+
+        .akun a {
+            font-family: "Nunito", serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: rgba(143, 143, 143, 1);
+            text-decoration: none;
+        }
+
+        .akun :hover {
+            color: rgba(250, 196, 26, 1);
+        }
+        
+        .akun-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .akun-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #D1F8EF;
+            border-radius: 12px;
+            padding: 15px;
+            min-width: 200px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 999;
+            font-family: "Nunito", serif;
+        }
+
+        .akun-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #D1F8EF;
+            border-radius: 12px;
+            padding: 15px;
+            min-width: 200px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 999;
+            font-family: "Nunito", serif;
+        }
+
+        .dropdown-content p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: black;
+            text-align: left;
+        }
+
+        .dropdown-content button {
+            background-color: #ffcc00;
+            border: none;
+            border-radius: 50px;
+            padding: 6px 12px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .menu {
+            margin: 0;
+            display: flex;
+            gap: 5px;
+            list-style: none;
+            padding: 0;	
+            margin-left: auto;	
+            align-items: center;
+            
+        }
+
+        .menu li {
+            padding-left: 0;
+            margin-right: 20px;
+        }
+
+        .menu li a {
+            padding:5px;
+            text-decoration: none;
+            display: inline-block;
+            font-family: "Nunito", serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: rgba(143, 143, 143, 1);;
+        }
+
+        .menu-home :hover {
+            color: rgba(250, 196, 26, 1);
+        }
+
+        .menu-about :hover {
+            color: rgba(250, 196, 26, 1);
+        }
+
+        .menu-faqs :hover {
+            color: rgba(250, 196, 26, 1);
+        }
+
+
+        .title {
+            margin-bottom: 10px;
+            font-family: 'Irish Grover', system-ui;
+            color: #5D4037;
+            font-size: 2rem;
+            font-size: 35px;
+        }
+
+        p {
+            color: #5D4037;
+            font-size: 0.9rem;
+            font-family: "Nunito", serif;
+            font-size: 16px;
+        }
+
+        .bagian-faq {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        .faq-item {
+            background-color: #fff;
+            border-radius: 14px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            margin: 15px 0;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            transform: scale(1.01);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .pertanyaan {
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: "Nunito", serif;
+            font-size: 18px;
+            color: #4E342E;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .pertanyaan::before {
+            content: "❓";
+            font-size: 18px;
+        }
+
+        .pertanyaan:hover {
+            color: #f7b801;
+        }
+
+        .jawaban {
+            display: none;
+            margin-top: 15px;
+            font-family: "Nunito", serif;
+            font-size: 16px;
+            color: #6d4c41;
+            line-height: 1.6;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .jawaban::before {
+            content: "💬 ";
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .penjelasan-faq {
+            font-size: 16px;
+            font-family: "Nunito", serif;
+            color: #5D4037;
+            margin-bottom: 30px;
+        }
+
+    </style>
+     <nav class="navbar">
+        <ul class="menu">
+           <li class="menu-home"><a href="index.html">Home</a></li>
+           <li class="menu-about"><a href="about.html">About Us</a></li>
+           <li class="menu-faqs"><a href="faqs.html">Faqs</a></li>
+       </ul>
+       <div class="akun-dropdown">
+        <div class="akun">
+          <img src="logo-account.png" alt="User Icon" class="icon">
+          <a href="#">My Account</a>
+        </div>
+        <div class="dropdown-content" id="dropdownContent">
+          <p><strong>Name:</strong> <span id="navName"></span></p>
+          <p><strong>Email:</strong> <span id="navEmail"></span></p>
+          <p><strong>School:</strong> <span id="navSchool"></span></p>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>      
+    </nav>
+    <div class="bagian-faq">
+    <h1 class="title">FAQs</h1>
+    <p class="penjelasan-faq">Punya pertanyaan seputar LearnQuest Education Project? Berikut beberapa yang sering ditanyakan. Jika tidak menemukan jawabanmu, <a href="https://wa.me/6281944366583" target="_blank" style=" text-decoration: none; color: #6d4c41; font-weight: 900;">hubungi kami</a>
+
+    <div class="faq-item">
+        <button class="pertanyaan">Apa itu LearnQuest Education Project?</button>
+        <div class="jawaban">LearnQuest Education Project adalah platform kuis edukasi yang dirancang untuk membantu pengguna memperluas pengetahuan mereka melalui kuis interaktif dan menantang.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="pertanyaan">Bagaimana cara mengikuti kuis di LearnQuest?</button>
+        <div class="jawaban">Cukup daftar akun, pilih kategori kuis yang kamu minati, lalu mulai menjawab pertanyaan sesuai dengan level kemampuanmu.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="pertanyaan">Apakah LearnQuest gratis digunakan?</button>
+        <div class="jawaban">Ya, sebagian besar kuis di LearnQuest dapat diakses secara gratis. Namun, ada beberapa fitur premium yang bisa dibeli untuk pengalaman belajar yang lebih lengkap.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="pertanyaan">Apa saja topik yang tersedia di LearnQuest?</button>
+        <div class="jawaban">LearnQuest menawarkan beragam topik seperti Matematika, Sains, Sejarah, Bahasa Inggris, dan masih banyak lagi.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="pertanyaan">Bagaimana jika saya mengalami masalah saat menggunakan website?</button>
+        <div class="jawaban">Kamu bisa menghubungi tim dukungan kami melalui email di <a href="#">support@learnquest</a> atau melalui fitur live chat di website.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="pertanyaan">Apakah ada fitur khusus untuk guru atau pendidik?</button>
+        <div class="jawaban">Ya, kami menyediakan fitur khusus untuk guru yang memungkinkan mereka membuat kuis kustom dan memantau kemajuan siswa.</div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.pertanyaan').forEach(button => {
+    button.addEventListener('click', () => {
+        const answer = button.nextElementSibling;
+
+        if (answer.style.display === 'block') {
+            answer.style.display = 'none';
+        } else {
+            document.querySelectorAll('.jawaban').forEach(item => {
+                item.style.display = 'none';
+            });
+            answer.style.display = 'block';
+        }
+    });
+});
+</script>
+<script>
+     document.addEventListener("DOMContentLoaded", function () {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const accountBtn = document.getElementById('accountBtn');
+      const dropdown = document.getElementById('dropdownContent');
+  
+      if (user) {
+        document.getElementById('navName').textContent = user.name;
+        document.getElementById('navEmail').textContent = user.email;
+        document.getElementById('navSchool').textContent = user.school || 'Not Provided';
+      }
+  
+      window.logout = function () {
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+      };
+    });
+    
+      accountBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!user) {
+          alert('Silakan sign up terlebih dahulu untuk mengakses My Account.');
+        } else {
+          dropdown.classList.toggle('show'); 
+        }
+      });
+</script>
+</body>
+</html>

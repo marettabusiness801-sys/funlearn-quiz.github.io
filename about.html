@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Irish+Grover&family=Maiden+Orange&family=Nosifer&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&family=Righteous&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>FAQs page</title>
+</head>
+<body>
+  <style>
+      body {
+        background-image: url('background-home.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .navbar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        height: 55px;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 1);
+        z-index: 10000;
+        place-items: center;
+        box-shadow: 0px -1px 4px rgba(0, 0, 0, 0.7); 
+    }
+
+    .akun .icon {
+        width: 25px; 
+        height: 30px;
+        object-fit: contain; 
+    }
+
+    .akun {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-right: 55px; 
+    }
+
+    .akun a {
+        font-family: "Nunito", serif;
+        font-size: 16px;
+        font-weight: bold;
+        color: rgba(143, 143, 143, 1);
+        text-decoration: none;
+    }
+
+    .akun :hover {
+        color: rgba(250, 196, 26, 1);
+    }
+    
+    .akun-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .akun-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: #D1F8EF;
+        border-radius: 12px;
+        padding: 15px;
+        min-width: 200px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        z-index: 999;
+        font-family: "Nunito", serif;
+    }
+
+    .akun-dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: #D1F8EF;
+      border-radius: 12px;
+      padding: 15px;
+      min-width: 200px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 999;
+      font-family: "Nunito", serif;
+    }
+
+    .dropdown-content p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: black;
+      text-align: left;
+    }
+
+    .dropdown-content button {
+      background-color: #ffcc00;
+      border: none;
+      border-radius: 50px;
+      padding: 6px 12px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .menu {
+        margin: 0;
+        display: flex;
+        gap: 5px;
+        list-style: none;
+        padding: 0;	
+        margin-left: auto;	
+        align-items: center;
+        
+    }
+
+    .menu li {
+        padding-left: 0;
+        margin-right: 20px;
+    }
+
+    .menu li a {
+        padding:5px;
+        text-decoration: none;
+        display: inline-block;
+        font-family: "Nunito", serif;
+        font-size: 16px;
+        font-weight: bold;
+        color: rgba(143, 143, 143, 1);;
+    }
+
+    .menu-home :hover {
+        color: rgba(250, 196, 26, 1);
+    }
+
+    .menu-about :hover {
+        color: rgba(250, 196, 26, 1);
+    }
+
+    .menu-faqs :hover {
+        color: rgba(250, 196, 26, 1);
+    }
+
+    .about {
+      max-width: 1000px;
+      margin: 120px auto 50px;
+      padding: 32px;
+      background-color: #fff9e6;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      border: 3px dashed #ffeb99;
+    }
+
+    .about h2 {
+      margin-bottom: 10px;
+      font-family: 'Irish Grover', system-ui;
+      color: #5D4037;
+      font-size: 44px;
+    }
+
+    .about p {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      color: #444;
+      font-family: "Nunito", serif;
+    }
+
+    .kartu-about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .kartu {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .kartu:hover {
+      transform: translateY(-5px);
+    }
+
+    .kartu h3 {
+      font-size: 20px;
+      color: #5D4037;
+      margin-bottom: 10px;
+      font-family: "Nunito", serif;
+    }
+
+    .kartu p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      font-family: "Nunito", serif;
+    }
+    </style>
+     <nav class="navbar">
+        <ul class="menu">
+           <li class="menu-home"><a href="index.html">Home</a></li>
+           <li class="menu-about"><a href="about.html">About Us</a></li>
+           <li class="menu-faqs"><a href="faqs.html">Faqs</a></li>
+       </ul>
+       <div class="akun-dropdown">
+        <div class="akun">
+          <img src="logo-account.png" alt="User Icon" class="icon">
+          <a href="#">My Account</a>
+        </div>
+        <div class="dropdown-content" id="dropdownContent">
+          <p><strong>Name:</strong> <span id="navName"></span></p>
+          <p><strong>Email:</strong> <span id="navEmail"></span></p>
+          <p><strong>School:</strong> <span id="navSchool"></span></p>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>      
+    </nav>
+    <section class="about">
+    <h2>About us</h2>
+    <p>LearnQuest Education Project adalah platform belajar interaktif yang dikembangkan oleh pelajar, untuk pelajar. Kami percaya, belajar bisa ringan, menyenangkan, dan tetap bermakna.</p>
+
+    <div class="kartu-about">
+      <div class="kartu">
+        <h3>🎯 Misi Kami</h3>
+        <p>Menjadikan proses belajar sebagai kegiatan yang menyenangkan dan tanpa tekanan melalui kuis-kuis yang seru dan menantang.</p>
+      </div>
+      <div class="kartu">
+        <h3>💡 Cerita Kami</h3>
+        <p>Dimulai dari ide kecil saat kerja kelompok, LearnQuest tumbuh menjadi ruang belajar yang kini digunakan oleh ribuan pelajar di seluruh Indonesia.</p>
+      </div>
+      <div class="kartu">
+        <h3>📚 Untuk Siapa?</h3>
+        <p>LearnQuest dirancang untuk semua pelajar: dari mereka yang sedang persiapan ujian hingga yang sekadar ingin menambah wawasan dengan cara yang fun.</p>
+      </div>
+    </div>
+  </section>
+<script>
+     document.addEventListener("DOMContentLoaded", function () {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const accountBtn = document.getElementById('accountBtn');
+      const dropdown = document.getElementById('dropdownContent');
+  
+      if (user) {
+        document.getElementById('navName').textContent = user.name;
+        document.getElementById('navEmail').textContent = user.email;
+        document.getElementById('navSchool').textContent = user.school || 'Not Provided';
+      }
+  
+      window.logout = function () {
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+      };
+    });
+    
+      accountBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!user) {
+          alert('Silakan sign up terlebih dahulu untuk mengakses My Account.');
+        } else {
+          dropdown.classList.toggle('show'); 
+        }
+      });
+</script>
+</body>
+</html>
